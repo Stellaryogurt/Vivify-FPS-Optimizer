@@ -1,0 +1,19 @@
+name: Upload release asset
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-asset.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download mod file
+        run: curl -fL -o Vivify-v0.17.1-FPS-Optimizer.qmod "https://filebin.net/fpsopt-presets-743/Vivify-v0.17.1-FPS-Optimizer.qmod"
+      - name: Check checksum
+        run: echo "f8af1391e08dbff859fada17a9d9ea058f642651aaac0bc399d7412b3e53f92c  Vivify-v0.17.1-FPS-Optimizer.qmod" | sha256sum -c -
+      - name: Upload asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.17.1 Vivify-v0.17.1-FPS-Optimizer.qmod --clobber --repo ${{ github.repository }}
