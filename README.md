@@ -25,6 +25,22 @@ Download `Vivify-v0.17.1-FPS-Optimizer.qmod` from the [Releases](../../releases)
 - Set it to **off** to get the original behavior. The `FPS Opt:` switches below also stop acting when it is off.
 - The setting is saved in the config and applies without a game restart.
 
+## Presets
+
+**Mod Settings -> Vivify -> Performance -> FPS Preset**
+
+One button cycles **Performance**, **Quality** and **Ultra**. It sets the FPS Optimizer, the five `FPS Opt:` switches and Auto Effect Resolution together. The switches on screen update at once. If you change any of those switches by hand, the button shows **Custom**.
+
+| Preset | FPS Optimizer | FPS Opt switches | Auto Effect Resolution |
+|---|---|---|---|
+| Performance | on | all five on | on |
+| Quality | on | Skip Film Grain, Keep Game Bloom Off and Skip Empty Effects on; Fewer Map Cameras and Drop Light Effects off | on |
+| Ultra | off | all off | off |
+
+- Main view resolution and **Effect Resolution %** are not changed by a preset.
+- **Ultra** gives the original Vivify look.
+- **Quality** keeps map cameras and light effects, and skips only film grain, Game Bloom and empty effects.
+
 ## What the optimizer changes (when on)
 
 Resolution is never lowered.
@@ -49,9 +65,9 @@ The session log prints one line per level: `Vivify FPS Optimizer: on; tone-down:
 
 ## Tips for heavy maps
 
-- Use **This Map** or **Map Settings** for per-map values: Effect Resolution %, Auto Effect Resolution, Offscreen Culling, Far Culling (m), Note Draw Distance (m), Screen Effects, Game Bloom.
-- For a map with heavy parts (for example Aether), try the tone-down switches above. If a needed effect disappears, turn off **FPS Opt: Drop Light Effects** or **FPS Opt: Skip Empty Effects** only.
-- If a map looks wrong, turn FPS Optimizer off and check if the problem goes away. Bug reports with the map name and log are welcome.
+- Start with the **Performance** preset. On a heavy map (for example Aether), use **This Map** or **Map Settings** for per-map values: Effect Resolution %, Auto Effect Resolution, Offscreen Culling, Far Culling (m), Note Draw Distance (m), Screen Effects, Game Bloom.
+- If a needed effect disappears, turn off **FPS Opt: Drop Light Effects** or **FPS Opt: Skip Empty Effects** only.
+- If a map looks wrong, choose **Ultra** (or turn FPS Optimizer off) and check if the problem goes away. Bug reports with the map name and log are welcome.
 
 ## Notes
 
