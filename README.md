@@ -22,7 +22,7 @@ Download `Vivify-v0.17.1-FPS-Optimizer.qmod` from the [Releases](../../releases)
 **Mod Settings -> Vivify -> Performance -> FPS Optimizer**
 
 - Default: **on**.
-- Set it to **off** to get the original behavior.
+- Set it to **off** to get the original behavior. The `FPS Opt:` switches below also stop acting when it is off.
 - The setting is saved in the config and applies without a game restart.
 
 ## What the optimizer changes (when on)
@@ -35,7 +35,25 @@ Resolution is never lowered.
 4. Checks fixed material features once per frame.
 5. Limits Flat-Screen Effect Guard pixel readback to 3 checks per level.
 
+### Tone-down switches (Performance, each on by default)
+
+These trade a little of the map's look for frame rate. Each has its own switch.
+
+- **FPS Opt: Skip Film Grain** - skips film-grain screen effects at any beat.
+- **FPS Opt: Keep Game Bloom Off** - the Game Bloom setting does not turn the game's bloom on.
+- **FPS Opt: Skip Empty Effects** - does not draw a screen effect that only copies the picture onto itself, or whose strength is 0 (`_Color`/`_Tint` alpha, or a `_Weight`, `_Alpha`, `_Strength`, `_Intensity`, `_Fade`, `_Opacity` or `_Amount` value of 0). When no effect is left to draw, the whole effect pass is skipped.
+- **FPS Opt: Drop Light Effects** - skips effects whose asset or shader name says vignette, chromatic, color grade/shift, saturation, contrast, grayscale or sepia.
+- **FPS Opt: Fewer Map Cameras** - map cameras that draw into textures draw fewer frames. Quest 2: the newest 2 draw every frame and 1 older camera draws every other frame (the oldest past 24 stop). Other headsets: the newest 6 and 2 older draw (the oldest past 64 stop). Map screens update less often.
+
+The session log prints one line per level: `Vivify FPS Optimizer: on; tone-down: ...`.
+
+## Tips for heavy maps
+
+- Use **This Map** or **Map Settings** for per-map values: Effect Resolution %, Auto Effect Resolution, Offscreen Culling, Far Culling (m), Note Draw Distance (m), Screen Effects, Game Bloom.
+- For a map with heavy parts (for example Aether), try the tone-down switches above. If a needed effect disappears, turn off **FPS Opt: Drop Light Effects** or **FPS Opt: Skip Empty Effects** only.
+- If a map looks wrong, turn FPS Optimizer off and check if the problem goes away. Bug reports with the map name and log are welcome.
+
 ## Notes
 
 - Built from the vivify-quest source.
-- If a map looks wrong, turn FPS Optimizer off and check if the problem goes away. Bug reports with the map name and log are welcome.
+- Frame rate was not measured on a headset for this build.
