@@ -14,10 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download QMOD
-        run: curl -fsSL --retry 3 -H "Accept: application/octet-stream" -o Vivify-v0.17.1-FPS-Optimizer.qmod "https://filebin.net/qmodtmp7f3a91c2/Vivify-v0.17.1-FPS-Optimizer.qmod"
+        run: |
+          curl -fsSL --retry 3 -H "Accept: application/octet-stream" -o Vivify-v0.17.1-FPS-Optimizer.qmod "https://filebin.net/qmodtmp7f3a91c2/Vivify-v0.17.1-FPS-Optimizer.qmod"
       - name: Check file
-        run: echo "7af24987457240a680e318e19008a7e402950cb490ec875f3ba81e3dd28c5df2  Vivify-v0.17.1-FPS-Optimizer.qmod" | sha256sum -c -
+        run: |
+          echo "7af24987457240a680e318e19008a7e402950cb490ec875f3ba81e3dd28c5df2  Vivify-v0.17.1-FPS-Optimizer.qmod" | sha256sum -c -
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v0.17.1 Vivify-v0.17.1-FPS-Optimizer.qmod --repo "${{ github.repository }}" --clobber
+        run: |
+          gh release upload v0.17.1 Vivify-v0.17.1-FPS-Optimizer.qmod --repo "${{ github.repository }}" --clobber
