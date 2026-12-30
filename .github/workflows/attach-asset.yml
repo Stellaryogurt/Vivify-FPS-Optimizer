@@ -1,0 +1,24 @@
+name: Attach release asset
+on:
+  push:
+    paths:
+      - .github/workflows/attach-asset.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and check the qmod
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 240 -o Vivify-v0.17.1-FPS-Optimizer.qmod "https://filebin.net/fpsopt743aether/Vivify-v0.17.1-FPS-Optimizer.qmod"
+          sha256sum Vivify-v0.17.1-FPS-Optimizer.qmod
+          echo "55c547d6e2fba63464bce36a8a488ab5428fefe418be766a569b6eb3c19c6e57  Vivify-v0.17.1-FPS-Optimizer.qmod" | sha256sum -c -
+      - name: Replace the release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload v0.17.1 Vivify-v0.17.1-FPS-Optimizer.qmod --clobber --repo Stellaryogurt/Vivify-FPS-Optimizer
